@@ -1,0 +1,3 @@
+./tests/.browser_profile
+.env
+.venv/
