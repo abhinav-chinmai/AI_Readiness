@@ -12,9 +12,9 @@ from docling.document_converter import (
 )
 from google import genai
 from google.genai import types
-from enrichment.pptx_table_processor import extract_pptx_tables
-from enrichment.image_processor import process_document_images
-from enrichment.slide_processor import process_pptx_slides
+from app.features.ingestion.enrichment.pptx_table_processor import extract_pptx_tables
+from app.features.ingestion.enrichment.image_processor import process_document_images
+from app.features.ingestion.enrichment.slide_processor import process_pptx_slides
 from .exporter import export_document
 from core.constants import env
 

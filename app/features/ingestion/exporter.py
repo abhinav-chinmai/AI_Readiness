@@ -7,7 +7,7 @@ from docling_core.types.doc.document import DoclingDocument
 def export_document(
     document: DoclingDocument,
     output_dir: Path,
-) -> None:
+) -> dict[str, Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Export structured JSON
@@ -29,4 +29,7 @@ def export_document(
         encoding="utf-8",
     )
     print(f"Exported Markdown to: {output_dir / f'{document.name}.md'}")
-
+    return {
+        "json": json_path,
+        "markdown": markdown_path,
+    }
