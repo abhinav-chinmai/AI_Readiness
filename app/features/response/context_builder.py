@@ -1,4 +1,4 @@
-from src.chat.indexing.models import RetrievalResult
+from app.features.indexing.models import RetrievalResult
 
 from .models import RetrievedContext, SourceReference
 
@@ -38,7 +38,10 @@ class ContextBuilder:
 
             sources.append(
                 SourceReference(
+                    id=chunk.chunk_id,
                     source_id=source_id,
+                    slide_numbers=chunk.slide_numbers,
+                    excerpt=chunk.content[:500],
                     chunk_id=chunk.chunk_id,
                     document_id=chunk.document_id,
                     source_file=chunk.source_file,

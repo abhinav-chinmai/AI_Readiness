@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 from qdrant_client import QdrantClient, models
 
-from .models import DocumentChunk, RetrievalResult
+from app.features.indexing.models import DocumentChunk, RetrievalResult
 
 
 class VectorStore:

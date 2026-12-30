@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from .prompts import SYSTEM_PROMPT, build_user_prompt
+from app.features.response.prompts import SYSTEM_PROMPT, build_user_prompt
 
 
 class LLMClient(Protocol):

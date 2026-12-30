@@ -1,4 +1,5 @@
 import logging
+from typing import TextIO
 from pathlib import Path
 from datetime import datetime
 from app.core.constants import env
@@ -6,7 +7,7 @@ from app.core.constants import env
 LOG_DIR = env.LOG_DIR
 
 
-def create_upload_logger(upload_id: str) -> logging.Logger:
+def create_upload_logger(upload_id: str, transcript: TextIO | None = None) -> logging.Logger:
     date = datetime.now().strftime("%Y-%m-%d")
 
     session_dir = LOG_DIR / date
@@ -36,6 +37,10 @@ def create_upload_logger(upload_id: str) -> logging.Logger:
 
     logger.addHandler(file_handler)
     logger.addHandler(console_handler)
+    if transcript is not None:
+        capture = logging.StreamHandler(transcript)
+        capture.setFormatter(formatter)
+        logger.addHandler(capture)
 
     return logger
 

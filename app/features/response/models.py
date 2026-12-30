@@ -24,7 +24,10 @@ class RetrievalResult(BaseModel):
 
 class SourceReference(BaseModel):
 
+    id: str
     source_id: int
+    slide_numbers: list[int] = Field(default_factory=list)
+    excerpt: str
     chunk_id: str
     document_id: str
     source_file: str

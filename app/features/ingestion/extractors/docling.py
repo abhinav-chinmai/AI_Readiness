@@ -44,6 +44,7 @@ class DoclingExtractor:
         artifacts = export_document(
             document=document,
             output_dir=output_dir,
+            stem=source_path.stem,
         )
 
         warnings = [

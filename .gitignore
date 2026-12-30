@@ -9,3 +9,7 @@ app/storage/
 __pycache__/
 .env
 .venv/
+data/
+context/
+issues/
+frontend/.env

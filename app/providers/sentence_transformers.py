@@ -1,7 +1,7 @@
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-from .models import DocumentChunk
+from app.features.indexing.models import DocumentChunk
 
 
 class EmbeddingGenerator:

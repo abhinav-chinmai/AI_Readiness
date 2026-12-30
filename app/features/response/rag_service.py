@@ -1,7 +1,12 @@
-from src.chat.retrieval.retriever import Retriever
-from src.chat.generation.context_builder import ContextBuilder
-from src.chat.generation.llm import LLMClient
-from src.chat.generation.models import RAGResponse
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+from app.features.retrieval.retriever import Retriever
+from .context_builder import ContextBuilder
+from .models import RAGResponse
+
+if TYPE_CHECKING:
+    from app.providers.gemini import LLMClient
 
 
 class RAGPipeline:

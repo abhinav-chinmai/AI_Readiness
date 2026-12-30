@@ -1,6 +1,11 @@
-from src.chat.indexing.embeddings import EmbeddingGenerator
-from src.chat.indexing.vector_store import VectorStore
-from src.chat.indexing.models import RetrievalResult
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+from app.features.indexing.models import RetrievalResult
+
+if TYPE_CHECKING:
+    from app.providers.sentence_transformers import EmbeddingGenerator
+    from app.providers.qdrant import VectorStore
 
 
 class Retriever:

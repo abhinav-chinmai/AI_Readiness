@@ -24,21 +24,9 @@ def main():
 
     for file_path in discover_files(input_path):
 
-        document_id = str(uuid4())
-        version_id = str(uuid4())
-
-        upload_dir = (
-            env.UPLOAD_DIR
-            / upload_id
-            / document_id
-        )
-
-        output_dir = (
-            env.EXTRACTED_DIR
-            / upload_id
-            / document_id
-            / version_id
-        )
+        file_id = str(uuid4())
+        upload_dir = env.UPLOAD_DIR / upload_id
+        output_dir = env.EXTRACTED_DIR / upload_id
 
         try:
             upload_dir.mkdir(
@@ -46,12 +34,12 @@ def main():
                 exist_ok=True
             )
 
-            source_path = upload_dir / file_path.name
+            source_path = upload_dir / f"{file_id}_{file_path.name}"
 
             shutil.copy2(file_path, source_path)
 
             result = ingestion_service.process(
-                document_id=document_id,
+                document_id=file_id,
                 source_path=source_path,
                 output_dir=output_dir,
                 logger=logger,

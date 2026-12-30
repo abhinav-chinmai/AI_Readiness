@@ -13,14 +13,15 @@ class EnrichmentChunker:
     def chunk_tables(
         self,
         file_path: Path,
+        *,
+        document_id: str,
     ) -> list[DocumentChunk]:
 
         records = json.loads(
             file_path.read_text(encoding="utf-8")
         )
 
-        document_id = file_path.stem.removesuffix("_tables")
-        source_file = f"{document_id}.pptx"
+        source_file = file_path.stem.removesuffix("_tables") + ".pptx"
 
         chunks = []
 
@@ -69,6 +70,8 @@ class EnrichmentChunker:
     def chunk_visuals(
         self,
         file_path: Path,
+        *,
+        document_id: str,
     ) -> list[DocumentChunk]:
 
         records = json.loads(
@@ -93,7 +96,6 @@ class EnrichmentChunker:
                 continue
 
             source_file = record["source_document"]
-            document_id = Path(source_file).stem
 
             location = record.get("location", {})
             slide = location.get("slide_number")

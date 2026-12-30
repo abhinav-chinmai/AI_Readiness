@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { demoMode } from '../api/client';
-const links=[['/','Overview'],['/chat','Chat'],['/documents','Documents'],['/sources','Data sources']];
+const links=[['/','Overview'],['/chat','Chat'],['/documents','RAG Ingestion'],['/sources','Data sources']];
 export function Layout() {
   return <div className="min-h-screen bg-slate-50 text-slate-900 md:flex">
     <aside className="border-b md:border-b-0 md:border-r border-slate-200 bg-white md:w-60 shrink-0 px-5 py-6">
