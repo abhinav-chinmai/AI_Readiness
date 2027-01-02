@@ -8,8 +8,8 @@ from fastapi.testclient import TestClient
 from app.api.v2 import dependencies
 from app.features.indexing.models import DocumentChunk
 from app.main import app
-from app.providers import gemini
-from app.providers.qdrant import VectorStore
+from app.providers.ai import gemini
+from app.providers.vector_db.qdrant import VectorStore
 
 
 def test_chat_with_temporary_index(tmp_path, monkeypatch):

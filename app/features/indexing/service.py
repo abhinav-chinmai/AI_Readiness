@@ -9,8 +9,8 @@ from app.features.ingestion.models import ExtractionResult
 from .models import IndexingResult
 
 if TYPE_CHECKING:
-    from app.providers.qdrant import VectorStore
-    from app.providers.sentence_transformers import EmbeddingGenerator
+    from app.providers.vector_db.qdrant import VectorStore
+    from app.providers.ai.sentence_transformers import EmbeddingGenerator
     from .chunker import DocumentChunker
     from .enrichment_chunker import EnrichmentChunker
     from .text_chunker import TextChunker

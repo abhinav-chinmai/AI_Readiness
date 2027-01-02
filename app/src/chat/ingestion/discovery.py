@@ -16,7 +16,7 @@ from app.features.ingestion.enrichment.pptx_table_processor import extract_pptx_
 from app.features.ingestion.enrichment.image_processor import process_document_images
 from app.features.ingestion.enrichment.slide_processor import process_pptx_slides
 from .exporter import export_document
-from core.constants import env
+from app.core.constants import env
 
 OUTPUT_DIR = Path(env.DATA_DIR).resolve()
 GEMINI_MODEL = env.GEMINI_MODEL
@@ -37,13 +37,7 @@ converter = DocumentConverter(
     }
 )
 
-gemini_client = genai.Client(
-    http_options=types.HttpOptions(
-        timeout=120_000
-    )
-)
-
-
+gemini_client = env.build_ai("ingestion")
 
 
 def process_file(file_path: Path) -> None:

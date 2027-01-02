@@ -6,7 +6,7 @@ from .context_builder import ContextBuilder
 from .models import RAGResponse
 
 if TYPE_CHECKING:
-    from app.providers.gemini import LLMClient
+    from app.providers.ai.gemini import LLMClient
 
 
 class RAGPipeline:

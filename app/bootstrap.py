@@ -8,9 +8,6 @@ from docling.document_converter import (
     PdfFormatOption,
 )
 
-from google import genai
-from google.genai import types
-
 from app.core.constants import env
 
 from app.features.ingestion.extractors.docling import (
@@ -46,14 +43,7 @@ def build_ingestion_service() -> IngestionService:
         }
     )
 
-    # Initialize Gemini
-
-    gemini_client = genai.Client(
-        api_key=env.GEMINI_API_KEY,
-        http_options=types.HttpOptions(
-            timeout=120_000
-        )
-    )
+    gemini_client = env.build_ai("ingestion")
 
     # Initialize extractors
 
@@ -98,13 +88,8 @@ def build_indexing_service() -> IndexingService:
     from app.features.indexing.chunker import DocumentChunker
     from app.features.indexing.enrichment_chunker import EnrichmentChunker
     from app.features.indexing.text_chunker import TextChunker
-    from app.providers.qdrant import VectorStore
-    from app.providers.sentence_transformers import EmbeddingGenerator
 
-    embedding_generator = EmbeddingGenerator(
-        model_id=env.EMBEDDING_MODEL,
-        batch_size=env.EMBEDDING_BATCH_SIZE,
-    )
+    embedding_generator = env.build_embeddings()
 
     # Count tokens with the same vocabulary used to embed the chunks.
     tokenizer = HuggingFaceTokenizer(
@@ -115,11 +100,7 @@ def build_indexing_service() -> IndexingService:
     text_chunker = TextChunker(document_chunker)
     enrichment_chunker = EnrichmentChunker(text_chunker)
 
-    vector_store = VectorStore(
-        path=env.QDRANT_DIR,
-        collection_name=env.QDRANT_COLLECTION,
-        dimension=embedding_generator.dimension,
-    )
+    vector_store = env.build_vector_store(embedding_generator.dimension)
 
     return IndexingService(
         document_chunker=document_chunker,

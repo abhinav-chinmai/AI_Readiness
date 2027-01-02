@@ -6,14 +6,21 @@ dependencies = [
     "chromadb>=1.5.9",
     "fastapi>=0.168.3",
     "google-genai>=3.5.0",
+    "llama-index-core>=0.12.52.post1",
+    "llama-index-embeddings-openai>=0.3.1",
+    "llama-index-llms-google-genai>=0.2.2",
+    "mcp>=1.20,<2",
     "onnxruntime>=1.32.0",
     "playwright>=1.65.2",
     "pymupdf>=2.1",
+    "pymysql>=1.2.4",
     "pytest>=9.2.0",
     "python-dotenv>=1.2.4",
     "python-multipart>=0.0.37",
     "qdrant-client>=1.20.0",
     "sentence-transformers>=6.3.0",
+    "sqlalchemy>=2.1.10",
+    "sqlglot>=27,<31",
 ]
 
 [dependency-groups]

@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING
 from app.features.indexing.models import RetrievalResult
 
 if TYPE_CHECKING:
-    from app.providers.sentence_transformers import EmbeddingGenerator
-    from app.providers.qdrant import VectorStore
+    from app.providers.ai.sentence_transformers import EmbeddingGenerator
+    from app.providers.vector_db.qdrant import VectorStore
 
 
 class Retriever:

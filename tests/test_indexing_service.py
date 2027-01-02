@@ -14,7 +14,7 @@ from app.features.indexing.service import IndexingService
 from app.features.indexing.text_chunker import TextChunker
 from app.features.ingestion.exporter import export_document
 from app.features.ingestion.models import ExtractionResult
-from app.providers.qdrant import VectorStore
+from app.providers.vector_db.qdrant import VectorStore
 
 logger = logging.getLogger(__name__)
 

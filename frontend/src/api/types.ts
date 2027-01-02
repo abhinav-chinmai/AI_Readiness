@@ -1,4 +1,4 @@
-export type RetrievalMode = 'rag' | 'mcp' | 'hybrid';
+export type RetrievalMode = 'rag' | 'sql' | 'database';
 export interface SourceReference {
   id: string;
   source_id: number;
@@ -10,8 +10,28 @@ export interface SourceReference {
   excerpt?: string;
   score?: number;
 }
-export interface ChatRequest { question: string; mode: RetrievalMode; }
-export interface ChatResponse { answer: string; sources: SourceReference[]; }
+export interface ChatRequest { question: string; mode: RetrievalMode; conversation_id?: string; }
+export interface Conversation { id: string; title: string; }
+export interface SavedTurn {
+  id: number;
+  question: string;
+  mode: RetrievalMode;
+  response: ChatResponse | null;
+  error: string | null;
+}
+export type ChatResponse =
+  | {answer: string; sources: SourceReference[]}
+  | {mode: 'sql'; sql: string; executed: false}
+  | DatabaseAnswer;
+export interface DatabaseAnswer {
+  mode: 'database';
+  answer: string;
+  sql: string;
+  columns: string[];
+  rows: (number | string | null)[][];
+  truncated: boolean;
+  summarized_rows: number;
+}
 export interface IndexedDocument { id: string; source_file: string; mime_type?: string; chunk_count?: number; }
 
 export interface UploadInput {
